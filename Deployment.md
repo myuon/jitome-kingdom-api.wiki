@@ -19,6 +19,7 @@ $(aws ecr get-login --region ap-northeast-1 --no-include-email)
 docker build -t jitome-kingdom-api/prod .
 docker tag jitome-kingdom-api/prod 941528793676.dkr.ecr.ap-northeast-1.amazonaws.com/jitome-kingdom-api/prod:latest
 docker push 941528793676.dkr.ecr.ap-northeast-1.amazonaws.com/jitome-kingdom-api/prod:latest
+git checkout .env
 ```
 
 ## デプロイ
