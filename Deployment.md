@@ -9,6 +9,7 @@
 - DynamoDBテーブルの作成
 - パラメータストアでenvの設定
 - ECR作成
+- CloudFrontの設定: https://dev.classmethod.jp/articles/how-to-install-original-domain-ssl-wordpress-with-amazon-lightsail/
 
 ## push
 
