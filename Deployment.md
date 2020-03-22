@@ -10,8 +10,16 @@
 - パラメータストアでenvの設定
 - ECR作成
 
+## push
+
+```sh
+aws ssm get-parameter --name jitome-kingdom-prod-env --region ap-northeast-1 | jq -r '.Parameter.Value' > .env
+$(aws ecr get-login --region ap-northeast-1 --no-include-email)
+docker build -t jitome-kingdom-api/prod .
+docker tag jitome-kingdom-api/prod 941528793676.dkr.ecr.ap-northeast-1.amazonaws.com/jitome-kingdom-api/prod:latest
+docker push 941528793676.dkr.ecr.ap-northeast-1.amazonaws.com/jitome-kingdom-api/prod:latest
+```
+
 ## デプロイ
 - git clone/git pull
-- envの更新: `aws ssm get-parameter --name jitome-kingdom-prod-env --region ap-northeast-1 | jq -r '.Parameter.Value' > .env`
-- docker login: `$(aws ecr get-login --region ap-northeast-1 --no-include-email)`
-- `docker-compose build`
+- `docker-compose pull && docker-compose up`
