@@ -13,5 +13,5 @@
 ## デプロイ
 - git clone/git pull
 - envの更新: `aws ssm get-parameter --name jitome-kingdom-prod-env --region ap-northeast-1 | jq -r '.Parameter.Value' > .env`
+- docker login: `$(aws ecr get-login --region ap-northeast-1 --no-include-email)`
 - `docker-compose build`
-
