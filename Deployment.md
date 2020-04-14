@@ -29,5 +29,5 @@ git checkout .env
 git pull
 aws ssm get-parameter --name jitome-kingdom-prod-env --region ap-northeast-1 | jq -r '.Parameter.Value' > .env
 $(aws ecr get-login --region ap-northeast-1 --no-include-email)
-docker-compose pull && docker-compose stop && docker-compose up
+docker-compose pull && docker-compose down && docker-compose up
 ```
